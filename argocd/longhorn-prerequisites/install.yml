@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: longhorn-prerequisites
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/longhorn/longhorn
+    targetRevision: v1.13.1
+    path: deploy/prerequisite
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: longhorn-system
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true   
