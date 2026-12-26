@@ -5,13 +5,18 @@ metadata:
   namespace: argocd
 spec:
   project: default
-  source:
-    repoURL: https://traefik.github.io/charts  # Traefik Helm repo
-    chart: traefik
-    targetRevision: "43.4.0"                    # pin your version
-    helm:
-      valueFiles:
-        - helm-values.yml
+  sources:
+    # Source 1: the Helm chart
+    - repoURL: https://traefik.github.io/charts
+      chart: traefik
+      targetRevision: "43.4.0"
+      helm:
+        valueFiles:
+          - $values/argocd/traefik/helm-values.yml   # path relative to repo root
+    # Source 2: your Git repo (values provider)
+    - repoURL: https://github.com/djqdos/k3s.git
+      targetRevision: main
+      ref: values
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
