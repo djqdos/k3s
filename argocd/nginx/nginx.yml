@@ -50,7 +50,7 @@ metadata:
     name: app-test-1-ingress
 spec:
   rules:
-  - host: `nginx.local.home`
+  - host: nginx.local.home
     http:
       paths:
       - pathType: Prefix
