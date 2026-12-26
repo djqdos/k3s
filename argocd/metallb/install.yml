@@ -15,10 +15,14 @@ spec:
     - repoURL: https://github.com/djqdos/k3s.git
       targetRevision: main
       ref: values
+    - repoURL: https://github.com/djqdos/k3s.git
+      targetRevision: main
+      path: values/argocd/metallb/crs/
+      ref: crs      
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system
   syncPolicy:
     automated: {}
     syncOptions:
-      - CreateNamespace=true   
+      - CreateNamespace=true
