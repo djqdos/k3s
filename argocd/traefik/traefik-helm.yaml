@@ -11,7 +11,7 @@ spec:
     targetRevision: "43.4.0"                    # pin your version
     helm:
       valueFiles:
-        - helm-values.yml
+        - $values/argocd/traefik/helm-values.yml
   destination:
     server: https://kubernetes.default.svc
     namespace: traefik
