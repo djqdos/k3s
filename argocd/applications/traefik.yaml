@@ -19,7 +19,7 @@ spec:
     targetRevision: 43.4.0
     helm:
       valueFiles:
-      - $values/values/traefik.yaml
+      - $values/argocd/values/traefik.yaml
   - repoURL: https://github.com/djqdos/k3s.git
     targetRevision: main
     ref: values

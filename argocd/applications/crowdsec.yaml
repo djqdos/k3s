@@ -19,7 +19,7 @@ spec:
     targetRevision: 0.24.3
     helm:
       valueFiles:
-      - $values/values/crowdsec.yaml
+      - $values/argocd/values/crowdsec.yaml
   - repoURL: https://github.com/djqdos/k3s.git
     targetRevision: main
     ref: values

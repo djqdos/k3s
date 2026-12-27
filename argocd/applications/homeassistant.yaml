@@ -16,4 +16,4 @@ spec:
   source:
     repoURL: https://github.com/djqdos/k3s.git
     targetRevision: main
-    path: manifests/homeassistant
+    path: argocd/manifests/homeassistant

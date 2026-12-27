@@ -19,7 +19,7 @@ spec:
     targetRevision: 0.16.2
     helm:
       valueFiles:
-      - $values/values/metallb.yaml
+      - $values/argocd/values/metallb.yaml
   - repoURL: https://github.com/djqdos/k3s.git
     targetRevision: main
     ref: values
