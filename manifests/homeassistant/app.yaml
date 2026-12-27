@@ -26,24 +26,37 @@ spec:
   strategy:
     type: Recreate
   selector:
-    matchLabels: &id001
+    matchLabels:
       app: homeassistant
   template:
     metadata:
-      labels: *id001
+      labels:
+        app: homeassistant
     spec:
       containers:
-      - name: homeassistant
-        image: ghcr.io/home-assistant/home-assistant:2025.12.0
-        ports:
-        - containerPort: 8123
-        volumeMounts:
-        - name: data
-          mountPath: /config
+        - name: homeassistant
+          image: ghcr.io/home-assistant/home-assistant:2025.12.0
+          ports:
+            - containerPort: 8123
+          volumeMounts:
+            # Persistent Home Assistant data
+            - name: data
+              mountPath: /config
+
+            # Git-managed configuration.yaml
+            - name: configuration
+              mountPath: /config/configuration.yaml
+              subPath: configuration.yaml
+              readOnly: true
+
       volumes:
-      - name: data
-        persistentVolumeClaim:
-          claimName: homeassistant
+        - name: data
+          persistentVolumeClaim:
+            claimName: homeassistant
+
+        - name: configuration
+          configMap:
+            name: homeassistant-config
 ---
 apiVersion: v1
 kind: Service
