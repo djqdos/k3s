@@ -1,8 +1,0 @@
-defaultSettings:
-  defaultDataPath: /var/lib/longhorn
-  defaultReplicaCount: 3
-persistence:
-  defaultClass: true
-  defaultClassReplicaCount: 3
-preUpgradeChecker:
-  jobEnabled: false
