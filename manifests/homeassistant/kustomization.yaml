@@ -8,3 +8,6 @@ configMapGenerator:
   - name: homeassistant-config
     files:
       - configuration.yaml
+
+configurations:
+  - kustomizeconfig.yaml
