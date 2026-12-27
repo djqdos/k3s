@@ -17,8 +17,7 @@ spec:
       ref: values
     - repoURL: https://github.com/djqdos/k3s.git
       targetRevision: main
-      path: argocd/metallb/crs/
-      ref: crs      
+      path: argocd/metallb/crs/    
   destination:
     server: https://kubernetes.default.svc
     namespace: metallb-system
