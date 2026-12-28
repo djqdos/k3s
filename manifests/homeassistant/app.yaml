@@ -11,7 +11,7 @@ metadata:
 spec:
   storageClassName: longhorn
   accessModes:
-  - ReadWriteOnce
+    - ReadWriteOnce
   resources:
     requests:
       storage: 5Gi
@@ -33,17 +33,40 @@ spec:
       labels:
         app: homeassistant
     spec:
+      initContainers:
+        - name: initialise-config-files
+          image: ghcr.io/home-assistant/home-assistant:2026.12.2
+          command:
+            - /bin/sh
+            - -c
+          args:
+            - |
+              set -eu
+
+              for file in automations.yaml scripts.yaml scenes.yaml; do
+                if [ ! -e "/config/$file" ]; then
+                  echo "Creating missing /config/$file"
+                  cp "/seed/$file" "/config/$file"
+                else
+                  echo "Preserving existing /config/$file"
+                fi
+              done
+          volumeMounts:
+            - name: data
+              mountPath: /config
+            - name: seed
+              mountPath: /seed
+              readOnly: true
+
       containers:
         - name: homeassistant
           image: ghcr.io/home-assistant/home-assistant:2026.12.2
           ports:
             - containerPort: 8123
           volumeMounts:
-            # Persistent Home Assistant data
             - name: data
               mountPath: /config
 
-            # Git-managed configuration.yaml
             - name: configuration
               mountPath: /config/configuration.yaml
               subPath: configuration.yaml
@@ -57,6 +80,10 @@ spec:
         - name: configuration
           configMap:
             name: homeassistant-config
+
+        - name: seed
+          configMap:
+            name: homeassistant-seed
 ---
 apiVersion: v1
 kind: Service
@@ -67,9 +94,9 @@ spec:
   selector:
     app: homeassistant
   ports:
-  - name: http
-    port: 8123
-    targetPort: 8123
+    - name: http
+      port: 8123
+      targetPort: 8123
 ---
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -83,13 +110,13 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host: ha.local.home
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: homeassistant
-            port:
-              number: 8123
+    - host: ha.local.home
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: homeassistant
+                port:
+                  number: 8123

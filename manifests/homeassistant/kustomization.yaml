@@ -7,6 +7,14 @@ resources:
   - app.yaml
 
 configMapGenerator:
+  # Main Home Assistant configuration
   - name: homeassistant-config
     files:
       - configuration.yaml
+
+  # Initial files for the persistent /config directory
+  - name: homeassistant-seed
+    files:
+      - automations.yaml
+      - scripts.yaml
+      - scenes.yaml
