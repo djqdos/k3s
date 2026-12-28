@@ -15,7 +15,7 @@ data:
         kubectl -n "$1" get secret "$2" \
             --ignore-not-found \
             -o jsonpath='{.data.BOUNCER_KEY_traefik}' |
-            base64 --decode
+            base64 -d
     }
 
     a=$(get_key crowdsec crowdsec-keys)
