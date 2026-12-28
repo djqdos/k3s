@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: crowdsec-key-bootstrap-script
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+data:
+  create-crowdsec-key.sh: |
+    #!/bin/sh
+    set -eu
+    set -o pipefail
+
+    get_key() {
+        kubectl -n "$1" get secret "$2" \
+            --ignore-not-found \
+            -o jsonpath='{.data.BOUNCER_KEY_traefik}' |
+            base64 --decode
+    }
+
+    a=$(get_key crowdsec crowdsec-keys)
+    b=$(get_key traefik crowdsec-bouncer-key)
+
+    if [ -n "$a" ] && [ -n "$b" ] && [ "$a" != "$b" ]; then
+        echo "ERROR: Existing keys differ. Refusing to overwrite." >&2
+        exit 1
+    fi
+
+    if [ -n "$a" ]; then
+        key=$a
+    elif [ -n "$b" ]; then
+        key=$b
+    else
+        key=$(openssl rand -hex 32)
+    fi
+
+    create_secret() {
+        namespace=$1
+        secret_name=$2
+
+        printf '%s' "$key" |
+            kubectl -n "$namespace" create secret generic "$secret_name" \
+                --from-file=BOUNCER_KEY_traefik=/dev/stdin \
+                --dry-run=client -o yaml |
+            kubectl apply -f -
+    }
+
+    if [ -z "$a" ]; then
+        create_secret crowdsec crowdsec-keys
+    fi
+
+    if [ -z "$b" ]; then
+        create_secret traefik crowdsec-bouncer-key
+    fi
+
+    unset key a b
+
+    echo "CrowdSec and Traefik shared key secrets are ready."
