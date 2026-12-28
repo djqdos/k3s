@@ -11,10 +11,10 @@ spec:
       kind: Rule
       middlewares:
         - name: bouncer
-          namespace: traefik
       services:
         - name: argocd-server
           port: 443
           scheme: https
           serversTransport: argocd-server
   tls: {}
+

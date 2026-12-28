@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - ingressroute.yaml
   - servers-transport.yaml
+  - middleware.yaml
