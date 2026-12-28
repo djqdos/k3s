@@ -18,17 +18,34 @@ spec:
         - name: bootstrap
           image: alpine:3.22
           imagePullPolicy: IfNotPresent
+          env:
+            - name: KUBECTL_VERSION
+              value: v1.37.3
           command:
             - /bin/sh
-            - -c
+            - -ec
             - |
-              set -e
-              apk add --no-cache kubectl openssl
+              apk add --no-cache ca-certificates curl openssl
+
+              curl -fsSLo /tmp/kubectl \
+                "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+
+              curl -fsSLo /tmp/kubectl.sha256 \
+                "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+
+              echo "$(cat /tmp/kubectl.sha256)  /tmp/kubectl" | sha256sum -c -
+
+              install -m 0755 /tmp/kubectl /usr/local/bin/kubectl
+
+              rm -f /tmp/kubectl /tmp/kubectl.sha256
+
               exec /bin/sh /scripts/create-crowdsec-key.sh
+
           volumeMounts:
             - name: script
               mountPath: /scripts
               readOnly: true
+
           resources:
             requests:
               cpu: 50m
@@ -36,6 +53,7 @@ spec:
             limits:
               cpu: 200m
               memory: 128Mi
+
       volumes:
         - name: script
           configMap:
