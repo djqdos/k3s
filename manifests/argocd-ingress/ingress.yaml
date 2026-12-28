@@ -8,7 +8,7 @@ metadata:
     traefik.ingress.kubernetes.io/router.tls: "true"
     traefik.ingress.kubernetes.io/router.middlewares: traefik-bouncer@kubernetescrd
     traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/service.serverstransport: argocd-server@kubernetescrd
+    traefik.ingress.kubernetes.io/service.serverstransport: argocd-argocd-server@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
