@@ -16,8 +16,7 @@ ingressRoute:
     matchRule: Host(`traefik.local.home`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))
     entryPoints:
       - websecure
-    middlewares:
-      - name: traefik-dashboard-auth
+    middlewares: []
     tls: {}
 
 ingressClass:
