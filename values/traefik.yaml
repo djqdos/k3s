@@ -51,3 +51,10 @@ ports:
     http:
       tls:
         enabled: true
+
+
+# Default TLS certificate issued by our local CA
+tlsStore:
+  default:
+    defaultCertificate:
+      secretName: local-home-wildcard-tls
