@@ -32,10 +32,7 @@ spec:
     metadata:
       labels:
         app: homeassistant
-    spec:
-      hostNetwork: true
-      dnsPolicy: ClusterFirstWithHostNet
-      
+    spec:      
       initContainers:
         - name: initialise-config-files
           image: ghcr.io/home-assistant/home-assistant:2026.12.2
