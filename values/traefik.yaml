@@ -12,7 +12,13 @@ service:
 
 ingressRoute:
   dashboard:
-    enabled: false
+    enabled: true
+    matchRule: Host(`traefik.local.home`) && (PathPrefix(`/api`) || PathPrefix(`/dashboard`))
+    entryPoints:
+      - websecure
+    middlewares:
+      - name: traefik-dashboard-auth
+    tls: {}
 
 ingressClass:
   enabled: true
