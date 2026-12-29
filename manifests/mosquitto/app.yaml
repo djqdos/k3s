@@ -70,7 +70,7 @@ spec:
         fsGroup: 1883
       initContainers:
         - name: prepare-config
-          image: eclipse-mosquitto:2
+          image: eclipse-mosquitto:2.0.22
           command:
             - /bin/sh
             - -ec
@@ -106,7 +106,7 @@ spec:
               mountPath: /config
       containers:
         - name: mosquitto
-          image: eclipse-mosquitto:2
+          image: eclipse-mosquitto:2.0.22
           imagePullPolicy: IfNotPresent
           ports:
             - name: mqtt
