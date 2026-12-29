@@ -76,9 +76,16 @@ spec:
             - -ec
             - |
               cp /config-source/mosquitto.conf /config/mosquitto.conf
+
               printf '%s\n%s\n' "$MQTT_PASSWORD" "$MQTT_PASSWORD" |
                 mosquitto_passwd -c /config/passwordfile "$MQTT_USERNAME"
-              chmod 0440 /config/passwordfile
+
+              chown 1883:1883 /config/mosquitto.conf
+              chmod 0644 /config/mosquitto.conf
+
+              chown 1883:0 /config/passwordfile
+              chmod 0600 /config/passwordfile
+
               unset MQTT_PASSWORD
           env:
             - name: MQTT_USERNAME
