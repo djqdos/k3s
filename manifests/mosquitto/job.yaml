@@ -1,0 +1,57 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: mosquitto-key-bootstrap
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 300
+  template:
+    spec:
+      serviceAccountName: mosquitto-key-bootstrap
+      restartPolicy: Never
+      containers:
+        - name: bootstrap
+          image: alpine:3.22
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: KUBECTL_VERSION
+              value: v1.37.3
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              apk add --no-cache ca-certificates curl openssl
+
+              curl -fsSLo /tmp/kubectl \
+                "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
+
+              curl -fsSLo /tmp/kubectl.sha256 \
+                "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/amd64/kubectl.sha256"
+
+              echo "$(cat /tmp/kubectl.sha256)  /tmp/kubectl" | sha256sum -c -
+
+              install -m 0755 /tmp/kubectl /usr/local/bin/kubectl
+              rm -f /tmp/kubectl /tmp/kubectl.sha256
+
+              exec /bin/sh /scripts/create-mosquitto-key.sh
+          volumeMounts:
+            - name: script
+              mountPath: /scripts
+              readOnly: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      volumes:
+        - name: script
+          configMap:
+            name: mosquitto-key-bootstrap-script
+            defaultMode: 0555

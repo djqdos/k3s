@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mosquitto-key-bootstrap-script
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+data:
+  create-mosquitto-key.sh: |
+    #!/bin/sh
+    set -eu
+    set -o pipefail
+
+    if kubectl -n mosquitto get secret mosquitto-auth >/dev/null 2>&1; then
+        username=$(kubectl -n mosquitto get secret mosquitto-auth \
+            -o jsonpath='{.data.username}' | base64 -d)
+        password=$(kubectl -n mosquitto get secret mosquitto-auth \
+            -o jsonpath='{.data.password}' | base64 -d)
+
+        if [ "$username" != "mqtt" ] || [ -z "$password" ]; then
+            echo "ERROR: Existing mosquitto-auth Secret is incomplete." >&2
+            exit 1
+        fi
+
+        echo "Existing Mosquitto credentials found; keeping them."
+        unset username password
+        exit 0
+    fi
+
+    password=$(openssl rand -hex 32)
+
+    printf '%s' "$password" |
+        kubectl -n mosquitto create secret generic mosquitto-auth \
+            --from-literal=username=mqtt \
+            --from-file=password=/dev/stdin \
+            --dry-run=client -o yaml |
+        kubectl create -f -
+
+    unset password
+    echo "Mosquitto credentials created successfully."
