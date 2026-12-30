@@ -108,6 +108,11 @@ spec:
         - name: mosquitto
           image: eclipse-mosquitto:2.0.22
           imagePullPolicy: IfNotPresent
+          command:
+            - /usr/sbin/mosquitto
+          args:
+            - -c
+            - /mosquitto/config/mosquitto.conf
           ports:
             - name: mqtt
               containerPort: 1883
