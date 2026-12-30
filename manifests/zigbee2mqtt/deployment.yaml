@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: zigbee2mqtt
+  namespace: zigbee2mqtt
+spec:
+  replicas: 0
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: zigbee2mqtt
+  template:
+    metadata:
+      labels:
+        app: zigbee2mqtt
+    spec:
+      initContainers:
+        - name: prepare-config
+          image: busybox:1.37
+          command:
+            - sh
+            - -ec
+            - |
+              if [ ! -f /data/configuration.yaml ]; then
+                cp /config-secret/configuration.yaml /data/configuration.yaml
+                chmod 600 /data/configuration.yaml
+              fi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: config-secret
+              mountPath: /config-secret
+              readOnly: true
+
+      containers:
+        - name: zigbee2mqtt
+          image: koenkk/zigbee2mqtt:2.14.4
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: TZ
+              value: Europe/London
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: zigbee2mqtt-data
+        - name: config-secret
+          secret:
+            secretName: zigbee2mqtt-config
