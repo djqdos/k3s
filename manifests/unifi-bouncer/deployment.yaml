@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: unifi-bouncer
+  namespace: crowdsec
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: unifi-bouncer
+  template:
+    metadata:
+      labels:
+        app: unifi-bouncer
+    spec:
+      containers:
+        - name: unifi-bouncer
+          image: ghcr.io/teifun2/cs-unifi-bouncer:latest
+          imagePullPolicy: Always
+          env:
+            - name: CROWDSEC_URL
+              value: "http://crowdsec-service.crowdsec.svc.cluster.local:8080/"
+            - name: CROWDSEC_BOUNCER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: unifi-bouncer
+                  key: CROWDSEC_BOUNCER_API_KEY
+            - name: UNIFI_HOST
+              value: "https://192.168.0.1:443"
+            - name: UNIFI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: unifi-bouncer
+                  key: UNIFI_API_KEY
+            - name: UNIFI_SKIP_TLS_VERIFY
+              value: "true"
+            - name: LOG_LEVEL
+              value: "info"
