@@ -75,6 +75,10 @@ spec:
               subPath: configuration.yaml
               readOnly: true
 
+            - name: unraid-media
+              mountPath: /mnt/unraid-media
+              readOnly: true              
+
       volumes:
         - name: data
           persistentVolumeClaim:
@@ -87,6 +91,11 @@ spec:
         - name: seed
           configMap:
             name: homeassistant-seed
+
+        - name: unraid-media
+          persistentVolumeClaim:
+            claimName: unraid-media
+            readOnly: true            
 ---
 apiVersion: v1
 kind: Service

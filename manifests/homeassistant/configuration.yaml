@@ -8,3 +8,13 @@ frontend:
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
+
+
+homeassistant:
+  media_dirs:
+    local: /media
+    unraid: /mnt/unraid-media
+homeassistant:
+  media_dirs:
+    local: /media
+    unraid: /mnt/unraid-media

@@ -1,1 +1,93 @@
 # scripts.yaml
+turn_tvs_up:
+  sequence:
+  - action: media_player.volume_up
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_centre
+    data: {}
+  - action: media_player.volume_up
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_left
+    data: {}
+  - action: media_player.volume_up
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_right
+    data: {}
+  alias: Turn TVs up
+  description: ''
+turn_tvs_down:
+  sequence:
+  - action: media_player.volume_down
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_centre
+    data: {}
+  - action: media_player.volume_down
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_left
+    data: {}
+  - action: media_player.volume_down
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_right
+    data: {}
+  alias: Turn TVs down
+  description: ''
+turn_tvs_off:
+  sequence:
+  - action: media_player.turn_off
+    metadata: {}
+    target:
+      entity_id:
+      - media_player.living_room_centre
+      - media_player.living_room_left
+      - media_player.living_room_right
+    data: {}
+  alias: Turn TVs Off
+  description: ''
+toggle_mute_tvs:
+  sequence:
+  - action: media_player.volume_mute
+    metadata: {}
+    target:
+      entity_id:
+      - media_player.living_room_centre
+      - media_player.living_room_left
+      - media_player.living_room_right
+    data:
+      is_volume_muted: false
+  alias: Toggle Mute TVs
+  description: ''
+toggle_avr_mute:
+  sequence:
+  - action: media_player.volume_mute
+    metadata: {}
+    target:
+      entity_id: media_player.living_room_denon_avr_x1800h
+    data:
+      is_volume_muted: false
+  alias: Toggle AVR Mute
+  description: ''
+prevent_tvs_from_turning_off:
+  sequence:
+  - action: webostv.button
+    metadata: {}
+    data:
+      entity_id: media_player.living_room_centre
+      button: ENTER
+  - action: webostv.button
+    metadata: {}
+    data:
+      entity_id: media_player.living_room_left
+      button: ENTER
+  - action: webostv.button
+    metadata: {}
+    data:
+      entity_id: media_player.living_room_right
+      button: ENTER
+  alias: Prevent TVs from turning off
+  description: ''

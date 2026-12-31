@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: unraid-media
+  namespace: homeassistant
+spec:
+  accessModes:
+    - ReadOnlyMany
+  storageClassName: ""
+  volumeName: unraid-art-frame-media
+  resources:
+    requests:
+      storage: 1Ti
