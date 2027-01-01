@@ -16,6 +16,8 @@ spec:
     - "local.home"
     - "stash.local.home"
     - "*.stash.local.home"
+    - "stashvr.local.home"
+    - "*.stashvr.local.home"
   issuerRef:
     name: local-home-ca
     kind: ClusterIssuer
