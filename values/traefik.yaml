@@ -37,6 +37,11 @@ providers:
     enabled: true
   kubernetesIngress:
     enabled: true
+  docker:
+    enabled: true
+    endpoint: "tcp://192.168.4.200:2375"
+    exposedByDefault: false
+    watch: true    
 
 experimental:
   plugins:
