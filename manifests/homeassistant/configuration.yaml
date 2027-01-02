@@ -14,7 +14,4 @@ homeassistant:
   media_dirs:
     local: /media
     unraid: /mnt/unraid-media
-homeassistant:
-  media_dirs:
-    local: /media
-    unraid: /mnt/unraid-media
+
